@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanan.co Spoken English - Revolutionary Learning Experience</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0F0C29 0%, #24243e 50%, #302B63 100%);
+            color: #333;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .floating-shape {
+            position: absolute;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-1 { width: 80px; height: 80px; top: 20%; left: 10%; animation-delay: 0s; }
+        .shape-2 { width: 120px; height: 120px; top: 60%; right: 10%; animation-delay: 2s; }
+        .shape-3 { width: 60px; height: 60px; bottom: 20%; left: 20%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .presentation-container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            padding: 20px;
+            height: calc(100vh - 100px);
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.95);
+            margin: 10px;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+
+        .slide.active {
+            display: block;
+            animation: slideInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        @keyframes slideInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(60px) scale(0.95);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Modern Typography */
+        .slide h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 3.2em;
+            font-weight: 800;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            letter-spacing: -1px;
+        }
+
+        .slide h1::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            border-radius: 2px;
+        }
+
+        .slide h2 {
+            color: #2D3748;
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 40px 0 25px 0;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .slide h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            border-radius: 3px;
+        }
+
+        .slide h3 {
+            color: #4A5568;
+            font-size: 1.6em;
+            font-weight: 600;
+            margin: 25px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Enhanced Cards */
+        .hero-section {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: -20px -20px 40px -20px;
+            border-radius: 20px 20px 0 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1.5" fill="white" opacity="0.05"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="1" fill="white" opacity="0.05"/><circle cx="90" cy="40" r="0.8" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        }
+
+        .logo-enhanced {
+            font-size: 4em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .tagline {
+            font-size: 1.6em;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Interactive Statistics */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+            transform: translateY(0);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .stat-card:hover::before {
+            left: 100%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(102, 126, 234, 0.6);
+        }
+
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .stat-label {
+            font-size: 1.2em;
+            font-weight: 500;
+            opacity: 0.95;
+        }
+
+        .stat-icon {
+            font-size: 2em;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        /* Enhanced Charts */
+        .chart-container {
+            width: 100%;
+            height: 450px;
+            margin: 40px 0;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Target Audience Cards */
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .audience-card {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(79, 172, 254, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .audience-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.6s ease;
+        }
+
+        .audience-card:hover::before {
+            transform: scale(1);
+        }
+
+        .audience-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(79, 172, 254, 0.6);
+        }
+
+        .audience-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .audience-card h3 {
+            color: white;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .audience-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .audience-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .audience-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #FFD700;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        /* Feature Cards */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Call to Action Section */
+        .cta-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 25px;
+            text-align: center;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.4);
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 15px;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        /* Enhanced Navigation */
+        .navigation {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 12, 41, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.5);
+        }
+
+        .nav-button:disabled {
+            background: #6B7280;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .slide-indicator {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 25px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Interactive Elements */
+        .counter {
+            font-size: 3.5em;
+            font-weight: 800;
+            color: transparent;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            text-shadow: none;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Testimonial Cards */
+        .testimonial-slider {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .testimonial-card {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .testimonial-text {
+            font-size: 1.3em;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #4A5568;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        /* Enhanced Benefits List */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .benefit-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid #4ecdc4;
+        }
+
+        .benefit-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .benefit-icon {
+            font-size: 2em;
+            color: #4ecdc4;
+            margin-bottom: 15px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .slide {
+                margin: 5px;
+                padding: 15px;
+                border-radius: 15px;
+            }
+
+            .slide h1 {
+                font-size: 2.2em;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .audience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+    </div>
+
+    <div class="presentation-container">
+        <!-- Slide 1: Hero Section -->
+        <div class="slide active">
+            <div class="hero-section">
+                <div class="logo-enhanced">Kanan Academy</div>
+                <div class="tagline">powered by kanan.co</div>
+                <div style="font-size: 1.2em; opacity: 0.9;">Transform Your Communication, Transform Your Future</div>
+            </div>
+            
+            <h1>SPOKEN ENGLISH MASTERY</h1>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px; border-radius: 25px; margin: 20px 0; box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3); position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0;"></div>
+                    <div style="position: relative; z-index: 1;">
+                        <h2 style="color: white; border: none; padding: 0; margin: 0; font-size: 2.8em; font-weight: 800; text-shadow: 0 4px 8px rgba(0,0,0,0.3); letter-spacing: -1px;">
+                            <span style="display: block; font-size: 0.7em; opacity: 0.9; margin-bottom: 10px;">🚀 Revolutionary</span>
+                            <span style="background: linear-gradient(45deg, #10B981, #34D399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.2em;">Cambridge</span> 
+                            <span style="color: white;">Certified</span>
+                        </h2>
+                        <div style="font-size: 1.6em; margin-top: 15px; color: white; opacity: 0.95; font-weight: 600;">
+                            Learning Experience
+                        </div>
+                        <div style="margin-top: 20px; padding: 15px 30px; background: rgba(255,255,255,0.15); border-radius: 50px; display: inline-block; backdrop-filter: blur(10px);">
+                            <span style="color: #FFD700; font-weight: bold; font-size: 1.1em;">✨ Globally Recognized Excellence</span>
+                        </div>
+                    </div>
+                </div>
+                <p style="font-size: 1.4em; color: #6B7280; margin-top: 20px; font-weight: 500;">Join the Global Communication Revolution</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card pulse">
+                    <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-number counter" data-target="24">0</div>
+                    <div class="stat-label">Years of Excellence</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="stat-number counter" data-target="78000">0</div>
+                    <div class="stat-label">Success Stories</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-university"></i></div>
+                    <div class="stat-number counter" data-target="600">0</div>
+                    <div class="stat-label">Global Universities</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="stat-number counter" data-target="23">0</div>
+                    <div class="stat-label">Centers in India</div>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%); color: white; padding: 40px; border-radius: 20px; margin: 40px 0; position: relative; overflow: hidden; box-shadow: 0 15px 35px rgba(255, 107, 107, 0.4);">
+                <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><defs><pattern id=\"dots\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\"><circle cx=\"10\" cy=\"10\" r=\"1.5\" fill=\"white\" opacity=\"0.1\"/></pattern></defs><rect width=\"100\" height=\"100\" fill=\"url(%23dots)\"/></svg>');"></div>
+                <div style="position: relative; z-index: 1; text-align: center;">
+                    <h3 style="color: white; border: none; margin: 0; font-size: 2.2em; font-weight: 700;"><i class="fas fa-star"></i> Why Kanan Academy Leads English Excellence</h3>
+                    <p style="font-size: 1.3em; margin: 20px 0; opacity: 0.9;">The most trusted name in English language education</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin: 30px 0;">
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 25px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 15px;">🎯</div>
+                            <strong style="font-size: 1.2em;">Personalized Learning</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">One-to-one coaching</p>
+                        </div>
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 25px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 15px;">🏆</div>
+                            <strong style="font-size: 1.2em;">Rewarding Curriculum</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">CEFR-aligned program with measurable achievements</p>
+                        </div>
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 25px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 15px;">🔄</div>
+                            <strong style="font-size: 1.2em;">360 Degree Learning Experience</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">Complete skill development & holistic approach</p>
+                        </div>
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 25px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 15px;">⚙️</div>
+                            <strong style="font-size: 1.2em;">Customize Teaching Method</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">Tailored approach for individual learning styles (Blend of tradition & modern style)</p>
+                        </div>
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 25px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 15px;">💻</div>
+                            <strong style="font-size: 1.2em;">Modern Technology</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">Smart classrooms & interactive learning tools</p>
+                        </div>
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 25px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 15px;">🌍</div>
+                            <strong style="font-size: 1.2em;">Global Recognition</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">Cambridge certified & internationally accepted</p>
+                        </div>
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 25px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 15px;">⚡</div>
+                            <strong style="font-size: 1.2em;">Flexible Scheduling</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">Morning, afternoon, evening & Sunday batches</p>
+                        </div>
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 25px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 15px;">♾️</div>
+                            <strong style="font-size: 1.2em;">Excellence Valid for Lifetime</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">Skills & certification that never expire</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin: 30px 0; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                        <h4 style="color: white; margin-bottom: 15px; font-size: 1.4em;"><i class="fas fa-rocket"></i> From Beginner to Fluent Speaker</h4>
+                        <p style="font-size: 1.1em; opacity: 0.9; margin: 0;">Complete 4-skills mastery: Listening • Reading • Writing • Speaking</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-section" style="background: linear-gradient(135deg, #10B981 0%, #34D399 100%); margin: 40px 0;">
+                <div class="cta-content">
+                    <h3><i class="fas fa-trophy"></i> Win a Cambridge Certificate!</h3>
+                    <p style="font-size: 1.3em; margin: 25px 0;">Join the elite circle of globally certified English speakers</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 30px 0;">
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 20px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 10px;">🎓</div>
+                            <strong>Lifetime Valid</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">Never expires, globally recognized</p>
+                        </div>
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 20px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 10px;">🌍</div>
+                            <strong>Global Standard</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">Accepted worldwide by universities</p>
+                        </div>
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 20px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 10px;">💼</div>
+                            <strong>Career Advantage</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">Boost your professional credibility</p>
+                        </div>
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 20px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 10px;">🏆</div>
+                            <strong>Achievement Badge</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">Proof of your English mastery</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin: 30px 0;">
+                        <button class="cta-button" style="background: #ffffff; color: #10B981; font-size: 1.2em; padding: 20px; border: 3px solid #ffffff;">
+                            <i class="fas fa-certificate"></i> Start Your Cambridge Journey
+                        </button>
+                    </div>
+                    
+                    <p style="font-size: 1.1em; opacity: 0.9; margin-top: 20px;">
+                        <strong>Your pathway from A1 to B2 → Cambridge Certified Excellence</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Market Opportunity -->
+        <div class="slide">
+            <h1><i class="fas fa-chart-line"></i> The English Advantage Revolution</h1>
+            
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 20px; text-align: center; margin: 30px 0;">
+                <h2 style="color: white; border: none; margin: 0;">💰 Earn 30% MORE with English Skills</h2>
+                <p style="font-size: 1.3em; margin: 15px 0; opacity: 0.9;">Transform your earning potential today!</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-globe"></i></div>
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Crore English Speakers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-flag"></i></div>
+                    <div class="stat-number">68</div>
+                    <div class="stat-label">Countries Official English</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-rupee-sign"></i></div>
+                    <div class="stat-number">₹8.4L Cr</div>
+                    <div class="stat-label">Market Size Opportunity</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-trending-up"></i></div>
+                    <div class="stat-number">7.43%</div>
+                    <div class="stat-label">Annual Growth Rate</div>
+                </div>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card" style="border-left: 4px solid #ef4444;">
+                    <div class="feature-icon"><i class="fas fa-user-times"></i></div>
+                    <h3 style="color: #ef4444;">Only 3% Employable</h3>
+                    <p>Without additional English training, students struggle in the job market</p>
+                </div>
+                
+                <div class="feature-card" style="border-left: 4px solid #f59e0b;">
+                    <div class="feature-icon"><i class="fas fa-chart-line-down"></i></div>
+                    <h3 style="color: #f59e0b;">78% Struggle</h3>
+                    <p>Majority face English communication barriers in professional settings</p>
+                </div>
+                
+                <div class="feature-card" style="border-left: 4px solid #10b981;">
+                    <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                    <h3 style="color: #10b981;">Massive Opportunity</h3>
+                    <p>India ranks 14th globally - huge potential for improvement!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Target Audiences -->
+        <div class="slide">
+            <h1><i class="fas fa-users"></i> Who Transforms with Kanan.co?</h1>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <h2 style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; border: none;">6 Life-Changing Journeys Await</h2>
+                <p style="font-size: 1.3em; color: #6B7280;">Find your path to English mastery</p>
+            </div>
+            
+            <div class="audience-grid">
+                <div class="audience-card">
+                    <div class="audience-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>🎓 Students & Achievers</h3>
+                    <p style="margin-bottom: 20px; font-size: 1.1em;">Build unshakeable confidence from Grade 5+ onwards</p>
+                    <ul>
+                        <li>Academic Excellence Guarantee</li>
+                        <li>Competition-Ready English</li>
+                        <li>Public Speaking Mastery</li>
+                        <li>Future Career Preparation</li>
+                        <li>College Entrance Success</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                        <strong>💡 Start Early, Lead Forever!</strong>
+                    </div>
+                </div>
+                
+                <div class="audience-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                    <div class="audience-icon"><i class="fas fa-briefcase"></i></div>
+                    <h3>💼 Career Champions</h3>
+                    <p style="margin-bottom: 20px; font-size: 1.1em;">Unlock the 30% salary advantage</p>
+                    <ul>
+                        <li>Interview Confidence Boost</li>
+                        <li>Leadership Communication</li>
+                        <li>Professional Network Expansion</li>
+                        <li>Promotion Fast-Track</li>
+                        <li>Global Job Opportunities</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                        <strong>🚀 Your Career Rocket Fuel!</strong>
+                    </div>
+                </div>
+                
+                <div class="audience-card" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                    <div class="audience-icon"><i class="fas fa-home"></i></div>
+                    <h3>🏠 Home Empowerment</h3>
+                    <p style="margin-bottom: 20px; font-size: 1.1em;">Transform confidence, inspire your family</p>
+                    <ul>
+                        <li>Personal Growth Journey</li>
+                        <li>Social Confidence Building</li>
+                        <li>Family Communication Enhancement</li>
+                        <li>Community Leadership</li>
+                        <li>Children's Education Support</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                        <strong>✨ Unleash Your Inner Power!</strong>
+                    </div>
+                </div>
+                
+                <div class="audience-card" style="background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);">
+                    <div class="audience-icon"><i class="fas fa-plane"></i></div>
+                    <h3>✈️ Global Dreamers</h3>
+                    <p style="margin-bottom: 20px; font-size: 1.1em;">Study abroad success guaranteed</p>
+                    <ul>
+                        <li>IELTS/PTE Score Maximization</li>
+                        <li>University Application Edge</li>
+                        <li>Cultural Adaptation Prep</li>
+                        <li>Scholarship Opportunities</li>
+                        <li>Visa Interview Preparation</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                        <strong>🌍 Your Global Passport!</strong>
+                    </div>
+                </div>
+                
+                <div class="audience-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="audience-icon"><i class="fas fa-heart"></i></div>
+                    <h3>💕 Love & Travel</h3>
+                    <p style="margin-bottom: 20px; font-size: 1.1em;">Spouse visa & travel confidence</p>
+                    <ul>
+                        <li>Cultural Integration Success</li>
+                        <li>Daily Life Communication</li>
+                        <li>Travel Confidence Boost</li>
+                        <li>New Country Adaptation</li>
+                        <li>Social Circle Building</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                        <strong>💫 Live Your Love Story!</strong>
+                    </div>
+                </div>
+                
+                <div class="audience-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="audience-icon"><i class="fas fa-chart-bar"></i></div>
+                    <h3>📈 Professional Elite</h3>
+                    <p style="margin-bottom: 20px; font-size: 1.1em;">Executive communication mastery</p>
+                    <ul>
+                        <li>C-Suite Communication</li>
+                        <li>Global Team Leadership</li>
+                        <li>International Business Edge</li>
+                        <li>Executive Presence</li>
+                        <li>Cross-Cultural Negotiations</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                        <strong>👑 Lead with Authority!</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: CEFR Framework -->
+        <div class="slide">
+            <h1><i class="fas fa-certificate"></i> CEFR: Your Global English Passport</h1>
+            
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 20px; text-align: center; margin: 30px 0;">
+                <h2 style="color: white; border: none; margin: 0;"><i class="fas fa-globe-europe"></i> Cambridge Certified Excellence</h2>
+                <p style="font-size: 1.3em; margin: 15px 0; opacity: 0.9;">Recognized by employers, universities & governments worldwide</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: white;">
+                    <div class="feature-icon" style="color: white;"><i class="fas fa-seedling"></i></div>
+                    <h3 style="color: white;">A1-A2 Foundation</h3>
+                    <p style="color: white; opacity: 0.9;">Perfect starting point for your English journey</p>
+                    <ul style="color: white;">
+                        <li>Basic daily conversations</li>
+                        <li>Simple interactions</li>
+                        <li>Personal information sharing</li>
+                        <li>Confidence building blocks</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #2D3748;">
+                    <div class="feature-icon"><i class="fas fa-mountain"></i></div>
+                    <h3>B1 Independence</h3>
+                    <p>Confident communication in real-world situations</p>
+                    <ul>
+                        <li>Workplace communication</li>
+                        <li>Travel & study contexts</li>
+                        <li>Opinion expression</li>
+                        <li>Problem-solving discussions</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <div class="feature-icon" style="color: white;"><i class="fas fa-crown"></i></div>
+                    <h3 style="color: white;">B2 Mastery</h3>
+                    <p style="color: white; opacity: 0.9;">Professional excellence & leadership communication</p>
+                    <ul style="color: white;">
+                        <li>Complex business discussions</li>
+                        <li>Advanced text comprehension</li>
+                        <li>Fluent spontaneous interaction</li>
+                        <li>Professional presentations</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="cta-section" style="background: linear-gradient(135deg, #10B981 0%, #34D399 100%); margin: 40px 0;">
+                <div class="cta-content">
+                    <h3><i class="fas fa-trophy"></i> Win a Cambridge Certificate!</h3>
+                    <p style="font-size: 1.3em; margin: 25px 0;">Join the elite circle of globally certified English speakers</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 30px 0;">
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 20px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 10px;">🎓</div>
+                            <strong>Lifetime Valid</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">Never expires, globally recognized</p>
+                        </div>
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 20px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 10px;">🌍</div>
+                            <strong>Global Standard</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">Accepted worldwide by universities</p>
+                        </div>
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 20px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 10px;">💼</div>
+                            <strong>Career Advantage</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">Boost your professional credibility</p>
+                        </div>
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 20px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 10px;">🏆</div>
+                            <strong>Achievement Badge</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">Proof of your English mastery</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin: 30px 0;">
+                        <button class="cta-button" style="background: #ffffff; color: #10B981; font-size: 1.2em; padding: 20px; border: 3px solid #ffffff;">
+                            <i class="fas fa-certificate"></i> Start Your Cambridge Journey
+                        </button>
+                    </div>
+                    
+                    <p style="font-size: 1.1em; opacity: 0.9; margin-top: 20px;">
+                        <strong>Your pathway from A1 to B2 → Cambridge Certified Excellence</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Course Structure -->
+        <div class="slide">
+            <h1><i class="fas fa-cogs"></i> Revolutionary Learning Architecture</h1>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <div class="stat-number">16</div>
+                    <div class="stat-label">Intensive Weeks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-number">120</div>
+                    <div class="stat-label">Minutes Daily</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Days per Week</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-brain"></i></div>
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Core Skills</div>
+                </div>
+            </div>
+
+            <h2><i class="fas fa-stopwatch"></i> Daily 120-Minute Transformation</h2>
+            <div class="chart-container">
+                <canvas id="scheduleChart"></canvas>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <div style="background: #FFFF00; color: #000000; border-radius: 50%; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 0 20px #FFFF00, 0 0 40px #FFFF00; font-size: 2.5em; font-weight: bold;"><i class="fas fa-spell-check"></i></div>
+                    <h3 style="color: white;">Grammar Mastery</h3>
+                    <p style="color: white; opacity: 0.9;">Scientific structure with proven methodology</p>
+                    <ul style="color: white;">
+                        <li>Sentence formation perfection</li>
+                        <li>Word placement precision</li>
+                        <li>Communication clarity</li>
+                        <li>Confidence foundation</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+                    <div class="feature-icon" style="color: white;"><i class="fas fa-microphone"></i></div>
+                    <h3 style="color: white;">Phonetics Excellence</h3>
+                    <p style="color: white; opacity: 0.9;">Perfect pronunciation for global communication</p>
+                    <ul style="color: white;">
+                        <li>Sound mastery techniques</li>
+                        <li>Voice intonation training</li>
+                        <li>Accent neutralization</li>
+                        <li>Fluency development</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #2D3748;">
+                    <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Functional English</h3>
+                    <p>Real-world application of all four skills</p>
+                    <ul>
+                        <li>Listening comprehension</li>
+                        <li>Reading mastery</li>
+                        <li>Writing excellence</li>
+                        <li>Speaking confidence</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Teaching Methodology -->
+        <div class="slide">
+            <h1><i class="fas fa-rocket"></i> Next-Generation Learning Experience</h1>
+            
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 20px; text-align: center; margin: 30px 0;">
+                <h2 style="color: white; border: none; margin: 0;"><i class="fas fa-magic"></i> Forget Chalk & Board Forever!</h2>
+                <p style="font-size: 1.3em; margin: 15px 0; opacity: 0.9;">Welcome to immersive, AI-enhanced English learning</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+                    <div class="feature-icon" style="color: white;"><i class="fas fa-desktop"></i></div>
+                    <h3 style="color: white;">Smart Classrooms</h3>
+                    <p style="color: white; opacity: 0.9;">Interactive presentations with audio-visual magic</p>
+                </div>
+                
+                <div class="feature-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #2D3748;">
+                    <div class="feature-icon"><i class="fas fa-film"></i></div>
+                    <h3>Hollywood Learning</h3>
+                    <p>Saturday movie sessions for accent & culture</p>
+                </div>
+                
+                <div class="feature-card" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: white;">
+                    <div class="feature-icon" style="color: white;"><i class="fas fa-gamepad"></i></div>
+                    <h3 style="color: white;">Interactive Activities</h3>
+                    <p style="color: white; opacity: 0.9;">Daily creative challenges for brain activation</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Learning Outcomes -->
+        <div class="slide">
+            <h1><i class="fas fa-trophy"></i> Your Transformation Awaits</h1>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <h2 style="background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; border: none;">From Hesitation to Inspiration</h2>
+                <p style="font-size: 1.4em; color: #6B7280; font-weight: 500;">Witness the metamorphosis of communication mastery</p>
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 15px; margin: 20px auto; display: inline-block; box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);">
+                    <h3 style="color: white; border: none; margin: 0; font-size: 1.8em;">✨ Metamorphosis ✨</h3>
+                    <p style="margin: 10px 0; font-size: 1.3em; opacity: 0.9;">परिवर्तन - પરિવર્તન</p>
+                    <p style="margin: 0; font-size: 1.1em; opacity: 0.8;">Complete transformation of your English communication</p>
+                </div>
+            </div>
+
+            <div class="audience-grid">
+                <div class="audience-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="audience-icon"><i class="fas fa-comments"></i></div>
+                    <h3>🎯 Fluent Communication</h3>
+                    <p style="margin-bottom: 20px;">Speak with confidence in ANY situation</p>
+                </div>
+                
+                <div class="audience-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="audience-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>📈 Career Acceleration</h3>
+                    <p style="margin-bottom: 20px;">Fast-track to promotions & opportunities</p>
+                </div>
+                
+                <div class="audience-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                    <div class="audience-icon"><i class="fas fa-microphone-alt"></i></div>
+                    <h3>✨ Perfect Pronunciation</h3>
+                    <p style="margin-bottom: 20px;">Crystal clear speech & improved spelling</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Personalized Coaching Revolution -->
+        <div class="slide">
+            <h1><i class="fas fa-user-graduate"></i> Personalized Coaching Revolution</h1>
+            
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 20px; text-align: center; margin: 30px 0;">
+                <h2 style="color: white; border: none; margin: 0;"><i class="fas fa-heart"></i> No Learning Compromise - Every Student Matters</h2>
+                <p style="font-size: 1.3em; margin: 15px 0; opacity: 0.9;">Breaking barriers of hesitation through personalized attention</p>
+            </div>
+
+            <div style="text-align: center; margin: 30px 0;">
+                <h2 style="background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; border: none;">Dynamic & Ecstatic Classroom Atmosphere</h2>
+                <p style="font-size: 1.4em; color: #6B7280; font-weight: 500;">Where confidence blooms and hesitation disappears</p>
+            </div>
+
+            <div class="audience-grid">
+                <div class="audience-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="audience-icon"><i class="fas fa-comments"></i></div>
+                    <h3>🎯 One-to-One Focused Sessions</h3>
+                    <p style="margin-bottom: 20px; font-size: 1.1em;">Individual attention for maximum impact</p>
+                    <ul>
+                        <li>Customized learning pace</li>
+                        <li>Individual skill enhancement</li>
+                        <li>Comfort zone expansion</li>
+                        <li>Confidence building exercises</li>
+                        <li>Fear-free speaking environment</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                        <strong>💡 Your personal English coach!</strong>
+                    </div>
+                </div>
+                
+                <div class="audience-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="audience-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>📈 Personalized Feedback Loops</h3>
+                    <p style="margin-bottom: 20px; font-size: 1.1em;">Real-time progress tracking & improvement</p>
+                    <ul>
+                        <li>Instant error correction</li>
+                        <li>Pronunciation fine-tuning</li>
+                        <li>Grammar precision coaching</li>
+                        <li>Vocabulary enhancement</li>
+                        <li>Speaking fluency monitoring</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                        <strong>🚀 Accelerated improvement guaranteed!</strong>
+                    </div>
+                </div>
+                
+                <div class="audience-card" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                    <div class="audience-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>🛡️ Hesitation-Free Learning Zone</h3>
+                    <p style="margin-bottom: 20px; font-size: 1.1em;">Safe space for every learner type</p>
+                    <ul>
+                        <li>Judgment-free environment</li>
+                        <li>Cultural sensitivity training</li>
+                        <li>Bias-free coaching approach</li>
+                        <li>Homemaker-friendly timings</li>
+                        <li>Introvert-supportive methods</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                        <strong>✨ Everyone deserves confidence!</strong>
+                    </div>
+                </div>
+                
+                <div class="audience-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                    <div class="audience-icon"><i class="fas fa-cogs"></i></div>
+                    <h3>⚙️ Complete 4-Skills Mastery</h3>
+                    <p style="margin-bottom: 20px; font-size: 1.1em;">Holistic English development approach</p>
+                    <ul>
+                        <li>Listening comprehension boost</li>
+                        <li>Reading fluency enhancement</li>
+                        <li>Writing clarity improvement</li>
+                        <li>Speaking confidence explosion</li>
+                        <li>Integrated skill development</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                        <strong>🎓 Complete English transformation!</strong>
+                    </div>
+                </div>
+                
+                <div class="audience-card" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                    <div class="audience-icon"><i class="fas fa-heart-pulse"></i></div>
+                    <h3>💗 Confidence Psychology Training</h3>
+                    <p style="margin-bottom: 20px; font-size: 1.1em;">Mental barriers elimination program</p>
+                    <ul>
+                        <li>Fear of speaking removal</li>
+                        <li>Self-doubt destruction</li>
+                        <li>Public speaking courage</li>
+                        <li>Social interaction skills</li>
+                        <li>Personality transformation</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                        <strong>🌟 Unleash your true potential!</strong>
+                    </div>
+                </div>
+                
+                <div class="audience-card" style="background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);">
+                    <div class="audience-icon"><i class="fas fa-magic"></i></div>
+                    <h3>✨ Personalized Module Design</h3>
+                    <p style="margin-bottom: 20px; font-size: 1.1em;">Tailored curriculum for your goals</p>
+                    <ul>
+                        <li>Learning style adaptation</li>
+                        <li>Goal-specific training</li>
+                        <li>Flexible scheduling options</li>
+                        <li>Cultural background respect</li>
+                        <li>Individual progress tracking</li>
+                    </ul>
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                        <strong>🎯 Your unique English journey!</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%); padding: 40px; border-radius: 20px; margin: 40px 0; color: white; text-align: center;">
+                <h3><i class="fas fa-users"></i> Perfect For Every Learner</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 30px;">
+                    <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 20px; border-radius: 15px;">
+                        <div style="font-size: 2.5em; margin-bottom: 15px;">🏠</div>
+                        <strong>Homemakers</strong>
+                        <p style="opacity: 0.9; margin-top: 10px;">Comfortable, judgment-free learning</p>
+                    </div>
+                    <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 20px; border-radius: 15px;">
+                        <div style="font-size: 2.5em; margin-bottom: 15px;">😰</div>
+                        <strong>Hesitant Learners</strong>
+                        <p style="opacity: 0.9; margin-top: 10px;">Fear-free, supportive environment</p>
+                    </div>
+                    <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 20px; border-radius: 15px;">
+                        <div style="font-size: 2.5em; margin-bottom: 15px;">🎓</div>
+                        <strong>Focused Students</strong>
+                        <p style="opacity: 0.9; margin-top: 10px;">Intensive, goal-oriented training</p>
+                    </div>
+                    <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 20px; border-radius: 15px;">
+                        <div style="font-size: 2.5em; margin-bottom: 15px;">💼</div>
+                        <strong>Working Professionals</strong>
+                        <p style="opacity: 0.9; margin-top: 10px;">Flexible, results-driven approach</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-section" style="background: #34D399; margin: 30px 0;">
+                <div class="cta-content">
+                    <h3><i class="fas fa-rocket"></i> Ready for Your Personal English Revolution?</h3>
+                    <p style="font-size: 1.2em;">No more hesitation. No more compromise. Just pure, personalized excellence!</p>
+                    <div style="margin: 25px 0;">
+                        <button class="cta-button"><i class="fas fa-user-tie"></i> Book Personal Consultation</button>
+                        <button class="cta-button"><i class="fas fa-calendar-alt"></i> Schedule Trial Session</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Updated Course Packages -->
+        <div class="slide">
+            <h1><i class="fas fa-gift"></i> Course Investment Plans</h1>
+            
+            <div style="background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%); color: white; padding: 40px; border-radius: 20px; text-align: center; margin: 30px 0;">
+                <h2 style="color: white; border: none; margin: 0;"><i class="fas fa-calendar-check"></i> 5 Days FREE Demo Trial Available!</h2>
+                <p style="font-size: 1.3em; margin: 15px 0; opacity: 0.9;">Experience our teaching methodology before you invest</p>
+            </div>
+            
+            <div class="feature-grid">
+                <div class="feature-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); position: relative;">
+                    <div style="position: absolute; top: 15px; right: 20px; background: #ff6b6b; color: white; padding: 8px 15px; border-radius: 20px; font-weight: bold; font-size: 0.9em;">STARTER</div>
+                    <div class="feature-icon"><i class="fas fa-seedling"></i></div>
+                    <h3 style="color: #2D3748;">1 Month Plan (Renewable)</h3>
+                    <div style="font-size: 2.5em; font-weight: bold; color: #667eea; margin: 15px 0;">₹6,000</div>
+                    <p><strong>50 Hours Total | 2 hours daily | Mon-Sat</strong></p>
+                    <ul style="margin: 20px 0;">
+                        <li>✅ Interchange Student's Book & Workbook</li>
+                        <li>✅ 7 Days Free E-Learning Portal Access</li>
+                        <li>✅ 1 KYS Mock Test</li>
+                        <li>✅ 1 Month Library Access</li>
+                        <li>✅ 1 Dedicated Trainer</li>
+                        <li>✅ Offline/Online Blended Learning</li>
+                    </ul>
+                    <div style="background: #e0f2fe; padding: 20px; border-radius: 15px; margin-top: 20px; text-align: center;">
+                        <strong style="color: #0891b2;">Perfect Foundation Start</strong>
+                    </div>
+                </div>
+                
+                <div class="feature-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; position: relative; transform: scale(1.05); z-index: 2;">
+                    <div style="position: absolute; top: 15px; right: 20px; background: #ff6b6b; color: white; padding: 8px 15px; border-radius: 20px; font-weight: bold; font-size: 0.9em;">POPULAR</div>
+                    <div class="feature-icon" style="color: white;"><i class="fas fa-rocket"></i></div>
+                    <h3 style="color: white;">2 Month Plan (Renewable)</h3>
+                    <div style="font-size: 2.5em; font-weight: bold; color: #FFD700; margin: 15px 0;">₹10,500</div>
+                    <p style="color: white; opacity: 0.9;"><strong>105 Hours Total | 2 hours daily | Mon-Sat</strong></p>
+                    <ul style="margin: 20px 0; color: white;">
+                        <li>✅ Complete Book Set + Passages</li>
+                        <li>✅ 60 Days Free E-Learning Portal</li>
+                        <li>✅ 3 KYS Mock Tests</li>
+                        <li>✅ 2 Months Library Access</li>
+                        <li>✅ FREE Complimentary Laptop Bag</li>
+                        <li>✅ Writing & Speaking Practice (Weekly)</li>
+                        <li>✅ 1 Expert Trainer</li>
+                        <li>✅ Kanan.co Digital Resources</li>
+                    </ul>
+                    <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 15px; margin-top: 20px; text-align: center;">
+                        <strong style="color: #FFD700;">Balanced Learning Journey</strong>
+                    </div>
+                </div>
+                
+                <div class="feature-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; position: relative;">
+                    <div style="position: absolute; top: 15px; right: 20px; background: #ff6b6b; color: white; padding: 8px 15px; border-radius: 20px; font-weight: bold; font-size: 0.9em;">COMPLETE</div>
+                    <div class="feature-icon" style="color: white;"><i class="fas fa-graduation-cap"></i></div>
+                    <h3 style="color: white;">4 Month Complete Course</h3>
+                    <div style="font-size: 2.5em; font-weight: bold; color: #FFD700; margin: 15px 0;">₹17,700</div>
+                    <p style="color: white; opacity: 0.9;"><strong>150 Hours | Weekdays 2hrs &nbsp;|&nbsp; Sunday 3hrs</strong></p>
+                    <ul style="margin: 20px 0; color: white;">
+                        <li>✅ Complete 6-Book Library Set</li>
+                        <li>✅ 180 Days E-Learning Portal Access</li>
+                        <li>✅ Self-Paced Curriculum (105 Days)</li>
+                        <li>✅ 5 KYS Mock Tests</li>
+                        <li>✅ 6 Months Library Access</li>
+                        <li>✅ Premium Laptop Bag Included</li>
+                        <li>✅ 3 Expert Trainers (Class + Master + Assistant)</li>
+                        <li>✅ Writing & Speaking Practice (3x/week)</li>
+                        <li>✅ Cambridge CEFR Certificate</li>
+                    </ul>
+                    <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 15px; margin-top: 20px; text-align: center;">
+                        <strong style="color: #FFD700;">Complete Mastery Package</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); padding: 40px; border-radius: 20px; margin: 40px 0;">
+                <h3 style="text-align: center; margin-bottom: 30px; color: #2D3748;"><i class="fas fa-clock"></i> Flexible Extension Options</h3>
+                <div class="benefits-grid">
+                    <div style="text-align: center; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        <div style="font-size: 2em; margin-bottom: 10px;">⏰</div>
+                        <strong>1-Month Extension</strong>
+                        <p style="margin-top: 10px; color: #6B7280;">Only ₹5,000 for any course</p>
+                    </div>
+                    <div style="text-align: center; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        <div style="font-size: 2em; margin-bottom: 10px;">📚</div>
+                        <strong>Complete Study Materials</strong>
+                        <p style="margin-top: 10px; color: #6B7280;">Books + digital resources included</p>
+                    </div>
+                    <div style="text-align: center; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        <div style="font-size: 2em; margin-bottom: 10px;">🎯</div>
+                        <strong>FREE Assessment</strong>
+                        <p style="margin-top: 10px; color: #6B7280;">KYS diagnostic testing</p>
+                    </div>
+                    <div style="text-align: center; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        <div style="font-size: 2em; margin-bottom: 10px;">👨‍🏫</div>
+                        <strong>Personalized Focus on Learning</strong>
+                        <p style="margin-top: 10px; color: #6B7280;">Individual attention & customized pace</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <div class="cta-content">
+                    <h3><i class="fas fa-clock"></i> Perfect Timing for Every Lifestyle!</h3>
+                    <p style="font-size: 1.2em;">Choose from multiple batch options designed around your schedule</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 30px 0;">
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 25px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 15px;">🌅</div>
+                            <strong style="font-size: 1.2em;">Morning Batches</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">6:00 AM - 8:00 AM</p>
+                            <p style="margin-top: 5px; opacity: 0.8; font-size: 0.9em;">Perfect for early risers & working professionals</p>
+                        </div>
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 25px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 15px;">☀️</div>
+                            <strong style="font-size: 1.2em;">Afternoon Batches</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">2:00 PM - 4:00 PM</p>
+                            <p style="margin-top: 5px; opacity: 0.8; font-size: 0.9em;">Ideal for homemakers & flexible schedules</p>
+                        </div>
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 25px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 15px;">🌆</div>
+                            <strong style="font-size: 1.2em;">Evening Batches</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">6:00 PM - 8:00 PM</p>
+                            <p style="margin-top: 5px; opacity: 0.8; font-size: 0.9em;">Great for office workers & students</p>
+                        </div>
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 25px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 15px;">🌙</div>
+                            <strong style="font-size: 1.2em;">Night Batches</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">8:00 PM - 10:00 PM</p>
+                            <p style="margin-top: 5px; opacity: 0.8; font-size: 0.9em;">For night owls & late finishers</p>
+                        </div>
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 25px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 15px;">🗓️</div>
+                            <strong style="font-size: 1.2em;">Sunday Batch</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">10:00 AM - 1:00 PM</p>
+                            <p style="margin-top: 5px; opacity: 0.8; font-size: 0.9em;">Perfect for busy weekday schedules</p>
+                        </div>
+                        <div style="text-align: center; background: rgba(255,255,255,0.15); padding: 25px; border-radius: 15px; backdrop-filter: blur(10px);">
+                            <div style="font-size: 2.5em; margin-bottom: 15px;">🏠</div>
+                            <strong style="font-size: 1.2em;">Online Live Batches</strong>
+                            <p style="margin-top: 10px; opacity: 0.9;">All timings available</p>
+                            <p style="margin-top: 5px; opacity: 0.8; font-size: 0.9em;">Learn from anywhere, anytime</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin: 30px 0; padding: 25px; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                        <h4 style="color: white; margin-bottom: 15px; font-size: 1.3em;"><i class="fas fa-star"></i> Flexible Batch Features</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                            <div style="text-align: center;">
+                                <strong>✅ Small Batch Size</strong>
+                                <p style="opacity: 0.9; margin-top: 5px;">Maximum 30 students</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <strong>✅ Batch Transfer</strong>
+                                <p style="opacity: 0.9; margin-top: 5px;">Change timing if needed</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <strong>✅ Hybrid Learning</strong>
+                                <p style="opacity: 0.9; margin-top: 5px;">Switch online/offline</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <strong>✅ One-to-One Personalized</strong>
+                                <p style="opacity: 0.9; margin-top: 5px;">Individual coaching available</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin: 25px 0;">
+                        <button style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 18px 35px; border-radius: 50px; font-size: 1.1em; font-weight: 600; cursor: pointer; margin: 15px; transition: all 0.4s ease; box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);"><i class="fas fa-calendar-check"></i> Find Your Perfect Batch</button>
+                        <button style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 18px 35px; border-radius: 50px; font-size: 1.1em; font-weight: 600; cursor: pointer; margin: 15px; transition: all 0.4s ease; box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);"><i class="fas fa-clock"></i> Check Availability</button>
+                        <button style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 18px 35px; border-radius: 50px; font-size: 1.1em; font-weight: 600; cursor: pointer; margin: 15px; transition: all 0.4s ease; box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);"><i class="fas fa-play"></i> Start Free Trial</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Success Stories -->
+        <div class="slide">
+            <h1><i class="fas fa-trophy"></i> 78,000+ Success Stories & Counting</h1>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <h2 style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; border: none;">24 Years of Transforming Lives</h2>
+                <p style="font-size: 1.4em; color: #6B7280; font-weight: 500;">When results speak louder than words</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card pulse">
+                    <div class="stat-icon"><i class="fas fa-passport"></i></div>
+                    <div class="stat-number counter" data-target="78000">0</div>
+                    <div class="stat-label">Successful Student Visas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-university"></i></div>
+                    <div class="stat-number counter" data-target="600">0</div>
+                    <div class="stat-label">Partner Universities</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="stat-number counter" data-target="6000">0</div>
+                    <div class="stat-label">Visas Annually</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-trending-up"></i></div>
+                    <div class="stat-number">15%</div>
+                    <div class="stat-label">Year-on-Year Growth</div>
+                </div>
+            </div>
+
+            <div class="testimonial-slider">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                    <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                        <div style="color: #667eea; font-size: 1.1em; font-style: italic; margin-bottom: 15px;">"Got my dream job at Microsoft after completing B2 level. The confidence I gained is priceless!"</div>
+                        <div style="font-weight: bold; color: #2D3748;">- Arjun Mehta, Software Engineer</div>
+                    </div>
+                    <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                        <div style="color: #667eea; font-size: 1.1em; font-style: italic; margin-bottom: 15px;">"From homemaker to confident professional speaker. Kanan.co changed my life completely!"</div>
+                        <div style="font-weight: bold; color: #2D3748;">- Meera Joshi, Entrepreneur</div>
+                    </div>
+                    <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                        <div style="color: #667eea; font-size: 1.1em; font-style: italic; margin-bottom: 15px;">"Scored 8.5 in IELTS and got admission to Oxford. The best investment I ever made!"</div>
+                        <div style="font-weight: bold; color: #2D3748;">- Priya Patel, Carnegie Mellon University</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Infrastructure -->
+        <div class="slide">
+            <h1><i class="fas fa-building"></i> World-Class Infrastructure Nationwide</h1>
+            
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 20px; text-align: center; margin: 30px 0;">
+                <h2 style="color: white; border: none; margin: 0;"><i class="fas fa-map-marked-alt"></i> 23+ Centers Across India</h2>
+                <p style="font-size: 1.3em; margin: 15px 0; opacity: 0.9;">State-of-the-art facilities for optimal learning experience</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+                    <div class="feature-icon" style="color: white;"><i class="fas fa-landmark"></i></div>
+                    <h3 style="color: white;">Head Office - Vadodara</h3>
+                    <p style="color: white; opacity: 0.9;"><strong>"Kanan House", Trident Complex, Race Course Circle</strong></p>
+                    <div style="margin: 15px 0;">
+                        <p style="color: white;"><i class="fas fa-phone"></i> 95375 55660 / 97125 55665</p>
+                        <p style="color: white;"><i class="fas fa-envelope"></i> baroda@kananinternational.com</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #2D3748;">
+                    <div class="feature-icon"><i class="fas fa-city"></i></div>
+                    <h3>5 Vadodara Locations</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 8px 0;"><i class="fas fa-map-marker-alt" style="color: #4facfe;"></i> <strong>Vasna Bhyli Road</strong></li>
+                        <li style="padding: 8px 0;"><i class="fas fa-map-marker-alt" style="color: #4facfe;"></i> <strong>Maanjalpur</strong></li>
+                        <li style="padding: 8px 0;"><i class="fas fa-map-marker-alt" style="color: #4facfe;"></i> <strong>Waghodia Road</strong></li>
+                        <li style="padding: 8px 0;"><i class="fas fa-map-marker-alt" style="color: #4facfe;"></i> <strong>Sayajigunj</strong></li>
+                        <li style="padding: 8px 0;"><i class="fas fa-map-marker-alt" style="color: #4facfe;"></i> <strong>Parul University Branch</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <div class="feature-icon" style="color: white;"><i class="fas fa-flag-checkered"></i></div>
+                    <h3 style="color: white;">Pan-India Presence</h3>
+                    <p style="color: white; opacity: 0.9;">Major cities covered:</p>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 15px 0;">
+                        <div>Ahmedabad</div>
+                        <div>Bengaluru</div>
+                        <div>Chennai</div>
+                        <div>Delhi</div>
+                        <div>Pune</div>
+                        <div>Surat</div>
+                        <div>+16 More</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px; border-radius: 20px; margin: 40px 0; color: white; text-align: center;">
+                <h3><i class="fas fa-medal"></i> Why Infrastructure Matters</h3>
+                <div class="stats-grid" style="margin-top: 30px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5em; font-weight: bold; margin-bottom: 10px;">24/7</div>
+                        <div>Learning Support</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5em; font-weight: bold; margin-bottom: 10px;">23+</div>
+                        <div>Modern Centers</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5em; font-weight: bold; margin-bottom: 10px;">∞</div>
+                        <div>Possibilities</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Final Call to Action -->
+        <div class="slide">
+            <h1><i class="fas fa-rocket"></i> Your Transformation Starts NOW!</h1>
+            
+            <div style="background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%); color: white; padding: 50px; border-radius: 20px; text-align: center; margin: 30px 0;">
+                <h2 style="color: white; border: none; margin: 0; font-size: 2.5em;"><i class="fas fa-fire"></i> Don't Wait - Transform Today!</h2>
+                <p style="font-size: 1.4em; margin: 20px 0; opacity: 0.9;">Join thousands who chose Kanan.co for their English mastery journey</p>
+            </div>
+
+            <div class="cta-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 30px 0;">
+                <div class="cta-content">
+                    <h3><i class="fas fa-gift"></i> FREE Diagnostic Test + Consultation</h3>
+                    <p style="font-size: 1.3em; margin: 25px 0;">Book your personalized English assessment worth ₹2,000 - absolutely FREE!</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 30px 0;">
+                        <button class="cta-button" style="background: #ff6b6b; font-size: 1.2em; padding: 20px;">
+                            <i class="fas fa-phone-alt"></i> Call Now
+                        </button>
+                        <button class="cta-button" style="background: #4ecdc4; font-size: 1.2em; padding: 20px;">
+                            <i class="fas fa-calendar-check"></i> Book Free Test
+                        </button>
+                        <button class="cta-button" style="background: #25d366; font-size: 1.2em; padding: 20px;">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </button>
+                        <button class="cta-button" style="background: #667eea; font-size: 1.2em; padding: 20px;">
+                            <i class="fas fa-map-marker-alt"></i> Visit Center
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin: 40px 0;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 20px; display: inline-block; box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);">
+                    <h3 style="margin: 0; color: white; border: none;"><i class="fas fa-phone"></i> Ready to Transform? Call Now!</h3>
+                    <p style="font-size: 2em; font-weight: bold; margin: 15px 0;">📞 95375 55660</p>
+                    <p style="margin: 0; opacity: 0.9;">Or visit any Kanan.co center near you</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)">
+            <i class="fas fa-chevron-left"></i> Previous
+        </button>
+        <div class="slide-indicator">
+            <span id="currentSlide">1</span> / <span id="totalSlides">12</span>
+        </div>
+        <button class="nav-button" id="nextBtn" onclick="changeSlide(1)">
+            Next <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = index + 1;
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+            
+            // Update progress bar
+            const progress = ((index + 1) / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            // Initialize animations and counters for specific slides
+            setTimeout(() => {
+                if (index === 0) initCounters();
+                if (index === 4) initScheduleChart();
+                if (index === 9) initCounters();
+            }, 300);
+        }
+
+        function changeSlide(direction) {
+            const newIndex = currentSlideIndex + direction;
+            if (newIndex >= 0 && newIndex < totalSlides) {
+                currentSlideIndex = newIndex;
+                showSlide(currentSlideIndex);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+            if (e.key === 'Home') { currentSlideIndex = 0; showSlide(0); }
+            if (e.key === 'End') { currentSlideIndex = totalSlides - 1; showSlide(totalSlides - 1); }
+        });
+
+        // Animated counters
+        function initCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const current = parseInt(counter.textContent);
+                if (current === 0) {
+                    animateCounter(counter, 0, target, 2000);
+                }
+            });
+        }
+
+        function animateCounter(element, start, end, duration) {
+            const range = end - start;
+            const increment = range / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= end) {
+                    element.textContent = end.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Chart initialization for schedule
+        function initScheduleChart() {
+            const ctx = document.getElementById('scheduleChart');
+            if (!ctx || ctx.chart) return;
+            
+            ctx.chart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: [
+                        'Grammar Foundation (40 min)',
+                        'Vocabulary & Speaking (40 min)',
+                        'Skill Enhancement LRWS (40 min)'
+                    ],
+                    datasets: [{
+                        data: [33.3, 33.3, 33.4],
+                        backgroundColor: [
+                            'rgba(59, 130, 246, 0.8)',
+                            'rgba(16, 185, 129, 0.8)',
+                            'rgba(251, 191, 36, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(59, 130, 246, 1)',
+                            'rgba(16, 185, 129, 1)',
+                            'rgba(251, 191, 36, 1)'
+                        ],
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Daily 120-Minute Class Structure',
+                            font: { size: 18, weight: 'bold' },
+                            color: '#2D3748'
+                        },
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                font: { size: 12 }
+                            }
+                        }
+                    },
+                    animation: {
+                        animateRotate: true,
+                        duration: 2000
+                    }
+                }
+            });
+        }
+
+        // Initialize first slide
+        showSlide(0);
+    </script>
+</body>
+</html>
